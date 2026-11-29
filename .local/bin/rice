@@ -4,6 +4,18 @@ set -e
 
 ALL_THEMES=(green red blue cyan purple pink orange yellow mint black grey white nord catppuccin)
 THEME="${1#-}"
+DISTRO_ICON=" "
+if [ -f /etc/os-release ]; then
+  . /etc/os-release
+  case "$ID" in
+    opensuse*) DISTRO_ICON=" " ;;
+    arch|cachyos|endeavouros|manjaro) DISTRO_ICON=" " ;;
+    fedora) DISTRO_ICON=" " ;;
+    ubuntu) DISTRO_ICON=" " ;;
+    debian) DISTRO_ICON=" " ;;
+    nixos) DISTRO_ICON=" " ;;
+  esac
+fi
 
 # 1. Interactive Fuzzel Menu (rice -menu)
 if [ "$THEME" = "menu" ]; then
@@ -190,7 +202,7 @@ CSS
 cat << INI > ~/.config/fuzzel/fuzzel.ini
 [main]
 font=JetBrainsMono Nerd Font:size=12
-prompt="  "
+prompt="${DISTRO_ICON} "
 icons-enabled=yes
 width=40
 lines=10
@@ -247,7 +259,7 @@ style = "bg:#${DARK_HEX} fg:#${PRI_HEX}"
 
 [os.symbols]
 openSUSE = " "
-Linux = " "
+Linux = "${DISTRO_ICON}"
 
 [username]
 show_always = true

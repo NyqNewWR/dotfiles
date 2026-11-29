@@ -2,7 +2,7 @@
 
 set -e
 
-WALL_DIR="/home/nyqq/Downloads"
+WALL_DIR="$HOME/Downloads"
 QUERY="${1#-}"
 
 # Helper to list image filenames without extensions
@@ -41,9 +41,9 @@ if [ -z "$MATCH" ]; then
   exit 1
 fi
 
-# Update /home/nyqq/.config/hypr/hyprpaper.conf
-mkdir -p /home/nyqq/.config/hypr
-cat << CONF > /home/nyqq/.config/hypr/hyprpaper.conf
+# Update $HOME/.config/hypr/hyprpaper.conf
+mkdir -p $HOME/.config/hypr
+cat << CONF > $HOME/.config/hypr/hyprpaper.conf
 splash = false
 
 wallpaper {

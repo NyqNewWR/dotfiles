@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+
+OPTIONS="  Lock\n  Suspend\n  Exit Hyprland\n  Reboot\n  Shutdown"
+
+CHOICE=$(echo -e "$OPTIONS" | fuzzel --dmenu --lines=5 --width=25 --prompt="  Power: ")
+
+case "$CHOICE" in
+  *"Lock")
+    if command -v hyprlock >/dev/null; then
+      hyprlock
+    elif command -v swaylock >/dev/null; then
+      swaylock
+    else
+      loginctl lock-session
+    fi
+    ;;
+  *"Suspend")
+    systemctl suspend
+    ;;
+  *"Exit Hyprland")
+    hyprctl dispatch exit
+    ;;
+  *"Reboot")
+    systemctl reboot
+    ;;
+  *"Shutdown")
+    systemctl poweroff
+    ;;
+esac
