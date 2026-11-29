@@ -43,7 +43,7 @@ Changes your desktop wallpaper using `hyprpaper` (scans `~/Downloads` by default
 
 ### Automatic Install (openSUSE, Arch/CachyOS, Fedora, Ubuntu/Debian)
 ```bash
-git clone https://github.com ~/dotfiles
+git clone https://github.com/NyqNewWR/dotfiles
 cd ~/dotfiles
 chmod +x install.sh
 ./install.sh
