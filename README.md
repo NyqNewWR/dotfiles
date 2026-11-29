@@ -18,7 +18,7 @@ sudo zypper install hyprland hyprpaper waybar fuzzel kitty starship
 
 ## 🚀 Quick Install
 ```bash
-git clone https://github.com ~/dotfiles
+git clone https://github.com/NyqNewWR/dotfiles.git
 cp -r ~/dotfiles/.config/* ~/.config/
 mkdir -p ~/.local/bin && cp ~/dotfiles/.local/bin/* ~/.local/bin/
 chmod +x ~/.local/bin/rice ~/.local/bin/wallpaper
