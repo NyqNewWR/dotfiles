@@ -1,47 +1,7 @@
 #!/usr/bin/env bash
-
-if [ "$1" = "-menu" ] || [ "$1" = "--menu" ]; then
-  CMD=$(printf "%s\n" \
-    "rice -menu" \
-    "rice -party" \
-    "rice -random" \
-    "rice -green" \
-    "rice -red" \
-    "rice -blue" \
-    "rice -purple" \
-    "rice -black" \
-    "rice -white" \
-    "wallpaper -menu" \
-    "wallpaper -random" \
-    "wallpaper -list" \
-    "powermenu" | fuzzel --dmenu --prompt="  Run Command: ")
-  [ -z "$CMD" ] && exit 0
-  exec $CMD
+if [ "$1" = "-menu" ]; then
+  CMD=$(printf "rice -menu\nrice -party\nrice -random\nwallpaper -menu\nwallpaper -random\npowermenu\n" | fuzzel --dmenu --prompt="Run: ")
+  [ -n "$CMD" ] && exec $CMD
+  exit 0
 fi
-
-cat << 'TXT'
-🦎 Nyq's Hyprland Dotfiles — Command Cheat Sheet
-────────────────────────────────────────────────────────────
-🎨 Theme Switcher (rice)
-  rice -menu          Open interactive Fuzzel theme picker
-  rice -party         Cycle through all colors (RGB mode, Ctrl+C to stop)
-  rice -random        Pick a random color theme
-  rice -<color>       Apply a specific theme across Waybar, Kitty, Fuzzel,
-                      Starship & Hyprland borders:
-                      green, red, blue, cyan, purple, pink, orange,
-                      yellow, mint, black, grey, white, nord, catppuccin
-
-🖼️  Wallpaper Switcher (wallpaper)
-  wallpaper -menu     Pick a wallpaper from ~/Downloads via Fuzzel
-  wallpaper -random   Set a random wallpaper
-  wallpaper -list     List all available wallpaper names
-  wallpaper -<name>   Switch directly to a matching image
-
-  Session & Power Menu (powermenu)
-  powermenu           Open Fuzzel Lock / Suspend / Exit / Reboot / Shutdown
-
-❓ Helper (rice-help)
-  rice-help           Show this command guide
-  rice-help -menu     Search and run any rice command in Fuzzel
-────────────────────────────────────────────────────────────
-TXT
+cat ~/.config/rice-help.txt

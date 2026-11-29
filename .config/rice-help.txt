@@ -1,0 +1,20 @@
+=== Nyq's Hyprland Dotfiles ===
+
+[rice]
+  rice -menu        Fuzzel theme picker
+  rice -party       RGB cycle mode
+  rice -random      Random color
+  rice -<color>     green, red, blue, cyan, purple, pink, orange, yellow, mint, black, grey, white, nord, catppuccin
+
+[wallpaper]
+  wallpaper -menu   Fuzzel wallpaper picker
+  wallpaper -random Random wallpaper
+  wallpaper -list   List wallpapers
+  wallpaper -<name> Set wallpaper by name
+
+[powermenu]
+  powermenu         Lock / Suspend / Exit / Reboot / Shutdown
+
+[rice-help]
+  rice-help         Show this help
+  rice-help -menu   Run any command in Fuzzel
