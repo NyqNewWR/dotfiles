@@ -4,6 +4,9 @@ set -e
 
 ALL_THEMES=(green red blue cyan purple pink orange yellow mint black grey white nord catppuccin)
 THEME="${1#-}"
+if [ "$THEME" = "help" ] || [ "$THEME" = "-help" ] || [ "$THEME" = "h" ]; then
+  exec rice-help
+fi
 DISTRO_ICON=" "
 if [ -f /etc/os-release ]; then
   . /etc/os-release

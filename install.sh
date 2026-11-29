@@ -36,6 +36,6 @@ fc-cache -fv
 mkdir -p ~/.config ~/.local/bin
 cp -r .config/* ~/.config/
 cp -r .local/bin/* ~/.local/bin/
-chmod +x ~/.local/bin/rice ~/.local/bin/wallpaper ~/.local/bin/powermenu
+chmod +x ~/.local/bin/rice ~/.local/bin/wallpaper ~/.local/bin/powermenu ~/.local/bin/rice-help
 
 echo "✅ Installed! Run 'rice -green', 'wallpaper -menu', or 'powermenu' to start."
