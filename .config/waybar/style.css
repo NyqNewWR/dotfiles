@@ -8,7 +8,7 @@
 
 window#waybar {
   background: transparent;
-  color: #e8f5e9;
+  color: #fafafa;
 }
 
 #custom-launcher,
@@ -20,40 +20,40 @@ window#waybar {
 #memory,
 #battery,
 #tray {
-  background: rgba(13, 31, 23, 0.88);
-  border: 1.5px solid #215538;
+  background: rgba(5, 5, 5, 0.90);
+  border: 1.5px solid #262626;
   border-radius: 12px;
   padding: 4px 12px;
 }
 
 #custom-launcher {
-  color: #73ba25;
+  color: #ffffff;
   font-size: 16px;
   padding: 4px 14px;
-  border-color: #73ba25;
+  border-color: #ffffff;
 }
 
 #workspaces button {
-  color: #81c784;
+  color: #a3a3a3;
   padding: 0 6px;
 }
 
 #workspaces button.active {
-  color: #73ba25;
+  color: #ffffff;
 }
 
 #workspaces button:hover {
-  background: rgba(115, 186, 37, 0.15);
+  background: rgba(5, 5, 5, 0.4);
   border-radius: 8px;
 }
 
 #clock {
-  color: #a5d6a7;
-  border-color: #35b9ab;
+  color: #d4d4d4;
+  border-color: #a3a3a3;
 }
 
-#pulseaudio { color: #73ba25; }
-#network    { color: #35b9ab; }
-#cpu        { color: #81c784; }
-#memory     { color: #a5d6a7; }
-#battery    { color: #73ba25; }
+#pulseaudio { color: #ffffff; }
+#network    { color: #a3a3a3; }
+#cpu        { color: #a3a3a3; }
+#memory     { color: #d4d4d4; }
+#battery    { color: #ffffff; }

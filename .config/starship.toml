@@ -1,30 +1,9 @@
 format = """
-[](#173f4f)\
-$os\
-$username\
-[](bg:#215538 fg:#173f4f)\
-$directory\
-[](fg:#215538 bg:#35b9ab)\
-$git_branch\
-$git_status\
-[](fg:#35b9ab bg:#73ba25)\
-$c\
-$rust\
-$golang\
-$nodejs\
-$php\
-$java\
-$kotlin\
-$haskell\
-$python\
-[](fg:#73ba25 bg:#1e2923)\
-$time\
-[ ](fg:#1e2923)\
-\n$character"""
+[](#141414)$os$username[](bg:#262626 fg:#141414)$directory[](fg:#262626 bg:#a3a3a3)$git_branch$git_status[](fg:#a3a3a3 bg:#ffffff)$c$rust$golang$nodejs$php$java$kotlin$haskell$python[](fg:#ffffff bg:#0f0f0f)$time[ ](fg:#0f0f0f)\n$character"""
 
 [os]
 disabled = false
-style = "bg:#173f4f fg:#73ba25"
+style = "bg:#141414 fg:#ffffff"
 
 [os.symbols]
 openSUSE = " "
@@ -32,51 +11,51 @@ Linux = " "
 
 [username]
 show_always = true
-style_user = "bg:#173f4f fg:#e8f5e9"
-style_root = "bg:#173f4f fg:#ff5555"
+style_user = "bg:#141414 fg:#fafafa"
+style_root = "bg:#141414 fg:#ff5555"
 format = '[$user ]($style)'
 
 [directory]
-style = "fg:#e8f5e9 bg:#215538"
+style = "fg:#fafafa bg:#262626"
 format = "[  $path ]($style)"
 truncation_length = 3
 truncation_symbol = "…/"
 
 [git_branch]
 symbol = ""
-style = "bg:#35b9ab"
-format = '[[ $symbol $branch ](fg:#0d1f17 bg:#35b9ab)]($style)'
+style = "bg:#a3a3a3"
+format = '[[ $symbol $branch ](fg:#050505 bg:#a3a3a3)]($style)'
 
 [git_status]
-style = "bg:#35b9ab"
-format = '[[($all_status$ahead_behind )](fg:#0d1f17 bg:#35b9ab)]($style)'
+style = "bg:#a3a3a3"
+format = '[[($all_status$ahead_behind )](fg:#050505 bg:#a3a3a3)]($style)'
 
 [nodejs]
 symbol = ""
-style = "bg:#73ba25"
-format = '[[ $symbol ($version) ](fg:#0d1f17 bg:#73ba25)]($style)'
+style = "bg:#ffffff"
+format = '[[ $symbol ($version) ](fg:#050505 bg:#ffffff)]($style)'
 
 [python]
 symbol = ""
-style = "bg:#73ba25"
-format = '[[ $symbol ($version) ](fg:#0d1f17 bg:#73ba25)]($style)'
+style = "bg:#ffffff"
+format = '[[ $symbol ($version) ](fg:#050505 bg:#ffffff)]($style)'
 
 [rust]
 symbol = ""
-style = "bg:#73ba25"
-format = '[[ $symbol ($version) ](fg:#0d1f17 bg:#73ba25)]($style)'
+style = "bg:#ffffff"
+format = '[[ $symbol ($version) ](fg:#050505 bg:#ffffff)]($style)'
 
 [golang]
 symbol = ""
-style = "bg:#73ba25"
-format = '[[ $symbol ($version) ](fg:#0d1f17 bg:#73ba25)]($style)'
+style = "bg:#ffffff"
+format = '[[ $symbol ($version) ](fg:#050505 bg:#ffffff)]($style)'
 
 [time]
 disabled = false
 time_format = "%R"
-style = "bg:#1e2923"
-format = '[[  $time ](fg:#a5d6a7 bg:#1e2923)]($style)'
+style = "bg:#0f0f0f"
+format = '[[  $time ](fg:#d4d4d4 bg:#0f0f0f)]($style)'
 
 [character]
-success_symbol = "[❯](bold #73ba25)"
+success_symbol = "[❯](bold #ffffff)"
 error_symbol = "[❯](bold #ff5555)"

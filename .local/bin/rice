@@ -1,0 +1,334 @@
+#!/usr/bin/env bash
+
+set -e
+
+THEME="${1#-}"
+
+case "$THEME" in
+  green)
+    BG_HEX="0d1f17"; BG_RGB="13, 31, 23"
+    MID_HEX="215538"; PRI_HEX="73ba25"; SEC_HEX="35b9ab"
+    TXT_HEX="e8f5e9"; MUTED_HEX="81c784"; SOFT_HEX="a5d6a7"
+    DARK_HEX="173f4f"; PILL_HEX="1e2923"; ON_ACCENT="0d1f17"
+    ;;
+  red)
+    BG_HEX="1c0c0e"; BG_RGB="28, 12, 14"
+    MID_HEX="5c1d24"; PRI_HEX="ef4444"; SEC_HEX="fb7185"
+    TXT_HEX="fee2e2"; MUTED_HEX="f87171"; SOFT_HEX="fca5a5"
+    DARK_HEX="3b1217"; PILL_HEX="261013"; ON_ACCENT="1c0c0e"
+    ;;
+  blue)
+    BG_HEX="0b1623"; BG_RGB="11, 22, 35"
+    MID_HEX="1e3a5f"; PRI_HEX="38bdf8"; SEC_HEX="60a5fa"
+    TXT_HEX="e0f2fe"; MUTED_HEX="7dd3fc"; SOFT_HEX="bae6fd"
+    DARK_HEX="13263c"; PILL_HEX="101d2d"; ON_ACCENT="0b1623"
+    ;;
+  cyan)
+    BG_HEX="081c21"; BG_RGB="8, 28, 33"
+    MID_HEX="154e59"; PRI_HEX="06b6d4"; SEC_HEX="2dd4bf"
+    TXT_HEX="cffafe"; MUTED_HEX="67e8f9"; SOFT_HEX="a5f3fc"
+    DARK_HEX="0e323a"; PILL_HEX="0c262c"; ON_ACCENT="081c21"
+    ;;
+  purple)
+    BG_HEX="160e24"; BG_RGB="22, 14, 36"
+    MID_HEX="3b2163"; PRI_HEX="a855f7"; SEC_HEX="ec4899"
+    TXT_HEX="f3e8ff"; MUTED_HEX="c084fc"; SOFT_HEX="e9d5ff"
+    DARK_HEX="26163d"; PILL_HEX="1c112e"; ON_ACCENT="160e24"
+    ;;
+  pink)
+    BG_HEX="210d18"; BG_RGB="33, 13, 24"
+    MID_HEX="631d43"; PRI_HEX="f43f5e"; SEC_HEX="f472b6"
+    TXT_HEX="fce7f3"; MUTED_HEX="fb7185"; SOFT_HEX="fbcfe8"
+    DARK_HEX="3d1229"; PILL_HEX="2b101f"; ON_ACCENT="210d18"
+    ;;
+  orange)
+    BG_HEX="211209"; BG_RGB="33, 18, 9"
+    MID_HEX="663214"; PRI_HEX="f97316"; SEC_HEX="fb923c"
+    TXT_HEX="ffedd5"; MUTED_HEX="fdba74"; SOFT_HEX="fed7aa"
+    DARK_HEX="3d1e0c"; PILL_HEX="2b170b"; ON_ACCENT="211209"
+    ;;
+  yellow|amber)
+    BG_HEX="1c160a"; BG_RGB="28, 22, 10"
+    MID_HEX="523e14"; PRI_HEX="f59e0b"; SEC_HEX="fbbf24"
+    TXT_HEX="fef3c7"; MUTED_HEX="fcd34d"; SOFT_HEX="fde68a"
+    DARK_HEX="33270e"; PILL_HEX="241c0b"; ON_ACCENT="1c160a"
+    ;;
+  mint)
+    BG_HEX="0a1f1a"; BG_RGB="10, 31, 26"
+    MID_HEX="185446"; PRI_HEX="10b981"; SEC_HEX="34d399"
+    TXT_HEX="d1fae5"; MUTED_HEX="6ee7b7"; SOFT_HEX="a7f3d0"
+    DARK_HEX="10362d"; PILL_HEX="0d2922"; ON_ACCENT="0a1f1a"
+    ;;
+  black|oled)
+    BG_HEX="050505"; BG_RGB="5, 5, 5"
+    MID_HEX="262626"; PRI_HEX="ffffff"; SEC_HEX="a3a3a3"
+    TXT_HEX="fafafa"; MUTED_HEX="a3a3a3"; SOFT_HEX="d4d4d4"
+    DARK_HEX="141414"; PILL_HEX="0f0f0f"; ON_ACCENT="050505"
+    ;;
+  grey|gray)
+    BG_HEX="18181b"; BG_RGB="24, 24, 27"
+    MID_HEX="3f3f46"; PRI_HEX="a1a1aa"; SEC_HEX="71717a"
+    TXT_HEX="f4f4f5"; MUTED_HEX="a1a1aa"; SOFT_HEX="d4d4d8"
+    DARK_HEX="27272a"; PILL_HEX="202024"; ON_ACCENT="18181b"
+    ;;
+  white|light)
+    BG_HEX="f4f4f5"; BG_RGB="244, 244, 245"
+    MID_HEX="d4d4d8"; PRI_HEX="18181b"; SEC_HEX="52525b"
+    TXT_HEX="18181b"; MUTED_HEX="52525b"; SOFT_HEX="3f3f46"
+    DARK_HEX="e4e4e7"; PILL_HEX="ededf0"; ON_ACCENT="ffffff"
+    ;;
+  nord)
+    BG_HEX="2e3440"; BG_RGB="46, 52, 64"
+    MID_HEX="434c5e"; PRI_HEX="88c0d0"; SEC_HEX="81a1c1"
+    TXT_HEX="eceff4"; MUTED_HEX="d8dee9"; SOFT_HEX="e5e9f0"
+    DARK_HEX="3b4252"; PILL_HEX="353c4a"; ON_ACCENT="2e3440"
+    ;;
+  catppuccin)
+    BG_HEX="1e1e2e"; BG_RGB="30, 30, 46"
+    MID_HEX="45475a"; PRI_HEX="cba6f7"; SEC_HEX="89b4fa"
+    TXT_HEX="cdd6f4"; MUTED_HEX="a6adc8"; SOFT_HEX="bac2de"
+    DARK_HEX="313244"; PILL_HEX="262637"; ON_ACCENT="1e1e2e"
+    ;;
+  *)
+    echo "Available themes:"
+    echo "  rice -green | -red | -blue | -cyan | -purple | -pink | -orange | -yellow | -mint"
+    echo "  rice -black | -grey | -white | -nord | -catppuccin"
+    exit 1
+    ;;
+esac
+
+# 1. Waybar style.css
+cat << CSS > ~/.config/waybar/style.css
+* {
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 13px;
+  font-weight: bold;
+  border: none;
+  border-radius: 0;
+}
+
+window#waybar {
+  background: transparent;
+  color: #${TXT_HEX};
+}
+
+#custom-launcher,
+#workspaces,
+#clock,
+#pulseaudio,
+#network,
+#cpu,
+#memory,
+#battery,
+#tray {
+  background: rgba(${BG_RGB}, 0.90);
+  border: 1.5px solid #${MID_HEX};
+  border-radius: 12px;
+  padding: 4px 12px;
+}
+
+#custom-launcher {
+  color: #${PRI_HEX};
+  font-size: 16px;
+  padding: 4px 14px;
+  border-color: #${PRI_HEX};
+}
+
+#workspaces button {
+  color: #${MUTED_HEX};
+  padding: 0 6px;
+}
+
+#workspaces button.active {
+  color: #${PRI_HEX};
+}
+
+#workspaces button:hover {
+  background: rgba(${BG_RGB}, 0.4);
+  border-radius: 8px;
+}
+
+#clock {
+  color: #${SOFT_HEX};
+  border-color: #${SEC_HEX};
+}
+
+#pulseaudio { color: #${PRI_HEX}; }
+#network    { color: #${SEC_HEX}; }
+#cpu        { color: #${MUTED_HEX}; }
+#memory     { color: #${SOFT_HEX}; }
+#battery    { color: #${PRI_HEX}; }
+CSS
+
+# 2. Fuzzel
+cat << INI > ~/.config/fuzzel/fuzzel.ini
+[main]
+font=JetBrainsMono Nerd Font:size=12
+prompt="  "
+icons-enabled=yes
+width=40
+lines=10
+horizontal-pad=24
+vertical-pad=16
+inner-pad=10
+line-height=24
+
+[colors]
+background=${BG_HEX}ee
+text=${TXT_HEX}ff
+prompt=${PRI_HEX}ff
+input=${TXT_HEX}ff
+match=${PRI_HEX}ff
+selection=${MID_HEX}ff
+selection-text=${TXT_HEX}ff
+selection-match=${SEC_HEX}ff
+border=${PRI_HEX}ff
+
+[border]
+width=2
+radius=12
+INI
+
+# 3. Starship
+cat << TOML > ~/.config/starship.toml
+format = """
+[](#${DARK_HEX})\
+\$os\
+\$username\
+[](bg:#${MID_HEX} fg:#${DARK_HEX})\
+\$directory\
+[](fg:#${MID_HEX} bg:#${SEC_HEX})\
+\$git_branch\
+\$git_status\
+[](fg:#${SEC_HEX} bg:#${PRI_HEX})\
+\$c\
+\$rust\
+\$golang\
+\$nodejs\
+\$php\
+\$java\
+\$kotlin\
+\$haskell\
+\$python\
+[](fg:#${PRI_HEX} bg:#${PILL_HEX})\
+\$time\
+[ ](fg:#${PILL_HEX})\
+\n\$character"""
+
+[os]
+disabled = false
+style = "bg:#${DARK_HEX} fg:#${PRI_HEX}"
+
+[os.symbols]
+openSUSE = " "
+Linux = " "
+
+[username]
+show_always = true
+style_user = "bg:#${DARK_HEX} fg:#${TXT_HEX}"
+style_root = "bg:#${DARK_HEX} fg:#ff5555"
+format = '[\$user ](\$style)'
+
+[directory]
+style = "fg:#${TXT_HEX} bg:#${MID_HEX}"
+format = "[  \$path ](\$style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[git_branch]
+symbol = ""
+style = "bg:#${SEC_HEX}"
+format = '[[ \$symbol \$branch ](fg:#${ON_ACCENT} bg:#${SEC_HEX})](\$style)'
+
+[git_status]
+style = "bg:#${SEC_HEX}"
+format = '[[(\$all_status\$ahead_behind )](fg:#${ON_ACCENT} bg:#${SEC_HEX})](\$style)'
+
+[nodejs]
+symbol = ""
+style = "bg:#${PRI_HEX}"
+format = '[[ \$symbol (\$version) ](fg:#${ON_ACCENT} bg:#${PRI_HEX})](\$style)'
+
+[python]
+symbol = ""
+style = "bg:#${PRI_HEX}"
+format = '[[ \$symbol (\$version) ](fg:#${ON_ACCENT} bg:#${PRI_HEX})](\$style)'
+
+[rust]
+symbol = ""
+style = "bg:#${PRI_HEX}"
+format = '[[ \$symbol (\$version) ](fg:#${ON_ACCENT} bg:#${PRI_HEX})](\$style)'
+
+[golang]
+symbol = ""
+style = "bg:#${PRI_HEX}"
+format = '[[ \$symbol (\$version) ](fg:#${ON_ACCENT} bg:#${PRI_HEX})](\$style)'
+
+[time]
+disabled = false
+time_format = "%R"
+style = "bg:#${PILL_HEX}"
+format = '[[  \$time ](fg:#${SOFT_HEX} bg:#${PILL_HEX})](\$style)'
+
+[character]
+success_symbol = "[❯](bold #${PRI_HEX})"
+error_symbol = "[❯](bold #ff5555)"
+TOML
+
+# 4. Kitty theme.conf + live reload
+mkdir -p ~/.config/kitty
+cat << KITTY > ~/.config/kitty/theme.conf
+foreground              #${TXT_HEX}
+background              #${BG_HEX}
+selection_foreground    #${TXT_HEX}
+selection_background    #${MID_HEX}
+
+cursor                  #${PRI_HEX}
+cursor_text_color       #${ON_ACCENT}
+
+url_color               #${SEC_HEX}
+
+active_border_color     #${PRI_HEX}
+inactive_border_color   #${MID_HEX}
+
+active_tab_foreground   #${ON_ACCENT}
+active_tab_background   #${PRI_HEX}
+inactive_tab_foreground #${SOFT_HEX}
+inactive_tab_background #${PILL_HEX}
+
+# Normal colors
+color0 #${PILL_HEX}
+color1 #ef4444
+color2 #${PRI_HEX}
+color3 #eab308
+color4 #${SEC_HEX}
+color5 #c084fc
+color6 #2dd4bf
+color7 #${SOFT_HEX}
+
+# Bright colors
+color8  #${MID_HEX}
+color9  #f87171
+color10 #${MUTED_HEX}
+color11 #fde047
+color12 #60a5fa
+color13 #e879f9
+color14 #5eead4
+color15 #${TXT_HEX}
+KITTY
+
+# Reload all running Kitty windows immediately
+killall -SIGUSR1 kitty 2>/dev/null || true
+
+# 5. Hyprland Lua borders
+if [ -f ~/.config/hypr/hyprland.lua ]; then
+  sed -i -E "s/active_border = \"rgba\([0-9a-fA-F]{8}\) rgba\([0-9a-fA-F]{8}\) 45deg\"/active_border = \"rgba(${PRI_HEX}ee) rgba(${SEC_HEX}ee) 45deg\"/" ~/.config/hypr/hyprland.lua
+  sed -i -E "s/inactive_border = \"rgba\([0-9a-fA-F]{8}\)\"/inactive_border = \"rgba(${PILL_HEX}aa)\"/" ~/.config/hypr/hyprland.lua
+  hyprctl reload >/dev/null 2>&1 || true
+fi
+
+# 6. Reload Waybar
+killall waybar 2>/dev/null || true
+nohup waybar >/dev/null 2>&1 &
+
+echo "Switched rice theme to: $THEME"

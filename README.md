@@ -1,21 +1,25 @@
 # 🦎 openSUSE Tumbleweed Hyprland Dotfiles
 
-A clean, green-accented **Hyprland** setup built on **openSUSE Tumbleweed** using Hyprland's Lua configuration (`hyprland.lua`).
+A green-accented **Hyprland** setup built on **openSUSE Tumbleweed** using Hyprland's Lua configuration (`hyprland.lua`), complete with instant CLI theme and wallpaper switchers.
 
-## ✨ Included Configs
-* **WM:** Hyprland (`hyprland.lua` with rotating green/teal borders, blur & animations)
-* **Bar:** Waybar (floating green pills with Nerd Font icons)
-* **Launcher:** Fuzzel (rounded dark-emerald theme)
-* **Prompt:** Starship (openSUSE green powerline theme)
-* **Font:** JetBrainsMono Nerd Font
+## ✨ Included Configs & Tools
+* **WM:** Hyprland (`hyprland.lua` with rotating borders, blur & animations)
+* **Bar:** Waybar (floating pills with Nerd Font icons)
+* **Launcher:** Fuzzel (rounded theme)
+* **Terminal:** Kitty (`theme.conf` live-reloading)
+* **Prompt:** Starship (powerline theme with openSUSE icon)
+* **`rice` CLI (`~/.local/bin/rice`):** Instant live theme switcher (`rice -green`, `rice -red`, `rice -blue`, `rice -black`, `rice -white`, etc.)
+* **`wallpaper` CLI (`~/.local/bin/wallpaper`):** Instant wallpaper switcher (`wallpaper -<name>`)
 
 ## 📦 Dependencies (openSUSE Tumbleweed)
 ```bash
-sudo zypper install hyprland waybar fuzzel starship
+sudo zypper install hyprland hyprpaper waybar fuzzel kitty starship
 ```
 
 ## 🚀 Quick Install
 ```bash
 git clone https://github.com ~/dotfiles
 cp -r ~/dotfiles/.config/* ~/.config/
+mkdir -p ~/.local/bin && cp ~/dotfiles/.local/bin/* ~/.local/bin/
+chmod +x ~/.local/bin/rice ~/.local/bin/wallpaper
 ```

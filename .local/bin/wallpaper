@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+
+set -e
+
+WALL_DIR="/home/nyqq/Downloads"
+QUERY="${1#-}"
+
+if [ -z "$QUERY" ] || [ "$QUERY" = "list" ]; then
+  echo "Available wallpapers in $WALL_DIR:"
+  find "$WALL_DIR" -maxdepth 1 -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.webp" \) | while read -r f; do
+    base=$(basename "$f")
+    echo "  wallpaper -${base%.*}"
+  done
+  exit 0
+fi
+
+# Find matching image in /home/nyqq/Downloads (case-insensitive)
+MATCH=$(find "$WALL_DIR" -maxdepth 1 -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.webp" \) \( -iname "${QUERY}.*" -o -iname "*${QUERY}*" \) | head -n 1)
+
+if [ -z "$MATCH" ]; then
+  echo "No image matching '$QUERY' found in $WALL_DIR"
+  echo "Run 'wallpaper -list' to see available names."
+  exit 1
+fi
+
+# 1. Update /home/nyqq/.config/hypr/hyprpaper.conf (modern block syntax)
+mkdir -p /home/nyqq/.config/hypr
+cat << CONF > /home/nyqq/.config/hypr/hyprpaper.conf
+splash = false
+
+wallpaper {
+    monitor =
+    path = $MATCH
+    fit_mode = cover
+}
+CONF
+
+# 2. Apply via hyprctl IPC, or restart hyprpaper if IPC fails
+if pgrep -x hyprpaper >/dev/null; then
+  if ! hyprctl hyprpaper wallpaper ",$MATCH" >/dev/null 2>&1; then
+    killall hyprpaper 2>/dev/null || true
+    nohup hyprpaper >/dev/null 2>&1 &
+  fi
+else
+  nohup hyprpaper >/dev/null 2>&1 &
+fi
+
+echo "Wallpaper switched to: $(basename "$MATCH")"
