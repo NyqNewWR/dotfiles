@@ -2,7 +2,32 @@
 
 set -e
 
+ALL_THEMES=(green red blue cyan purple pink orange yellow mint black grey white nord catppuccin)
 THEME="${1#-}"
+
+# 1. Interactive Fuzzel Menu (rice -menu)
+if [ "$THEME" = "menu" ]; then
+  CHOICE=$(printf "%s\n" "${ALL_THEMES[@]}" | fuzzel --dmenu --prompt="🎨 Theme: ")
+  [ -z "$CHOICE" ] && exit 0
+  THEME="$CHOICE"
+fi
+
+# 2. Party / RGB Cycle Mode (rice -party)
+if [ "$THEME" = "party" ]; then
+  echo "🎉 Party mode active! Press Ctrl+C to stop."
+  trap 'echo ""; echo "Party stopped!"; exit 0' INT
+  while true; do
+    for t in "${ALL_THEMES[@]}"; do
+      "$0" "-$t" >/dev/null
+      sleep 0.8
+    done
+  done
+fi
+
+# 3. Random Theme (rice -random)
+if [ "$THEME" = "random" ]; then
+  THEME="${ALL_THEMES[$RANDOM % ${#ALL_THEMES[@]}]}"
+fi
 
 case "$THEME" in
   green)
@@ -90,7 +115,8 @@ case "$THEME" in
     DARK_HEX="313244"; PILL_HEX="262637"; ON_ACCENT="1e1e2e"
     ;;
   *)
-    echo "Available themes:"
+    echo "Usage:"
+    echo "  rice -menu | -party | -random"
     echo "  rice -green | -red | -blue | -cyan | -purple | -pink | -orange | -yellow | -mint"
     echo "  rice -black | -grey | -white | -nord | -catppuccin"
     exit 1
@@ -296,7 +322,6 @@ active_tab_background   #${PRI_HEX}
 inactive_tab_foreground #${SOFT_HEX}
 inactive_tab_background #${PILL_HEX}
 
-# Normal colors
 color0 #${PILL_HEX}
 color1 #ef4444
 color2 #${PRI_HEX}
@@ -306,7 +331,6 @@ color5 #c084fc
 color6 #2dd4bf
 color7 #${SOFT_HEX}
 
-# Bright colors
 color8  #${MID_HEX}
 color9  #f87171
 color10 #${MUTED_HEX}
@@ -317,7 +341,6 @@ color14 #5eead4
 color15 #${TXT_HEX}
 KITTY
 
-# Reload all running Kitty windows immediately
 killall -SIGUSR1 kitty 2>/dev/null || true
 
 # 5. Hyprland Lua borders
