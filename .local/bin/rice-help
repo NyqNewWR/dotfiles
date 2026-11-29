@@ -19,33 +19,29 @@ if [ "$1" = "-menu" ] || [ "$1" = "--menu" ]; then
   exec $CMD
 fi
 
-GREEN="\033[1;32m"
-CYAN="\033[1;36m"
-YELLOW="\033[1;33m"
-BOLD="\033[1m"
-RESET="\033[0m"
+cat << 'TXT'
+🦎 Nyq's Hyprland Dotfiles — Command Cheat Sheet
+────────────────────────────────────────────────────────────
+🎨 Theme Switcher (rice)
+  rice -menu          Open interactive Fuzzel theme picker
+  rice -party         Cycle through all colors (RGB mode, Ctrl+C to stop)
+  rice -random        Pick a random color theme
+  rice -<color>       Apply a specific theme across Waybar, Kitty, Fuzzel,
+                      Starship & Hyprland borders:
+                      green, red, blue, cyan, purple, pink, orange,
+                      yellow, mint, black, grey, white, nord, catppuccin
 
-echo -e "${GREEN}${BOLD}🦎 Nyq's Hyprland Dotfiles — Command Cheat Sheet${RESET}"
-echo -e "${CYAN}────────────────────────────────────────────────────────────${RESET}"
-echo -e "${BOLD}🎨 Theme Switcher (rice)${RESET}"
-echo -e "  ${YELLOW}rice -menu${RESET}          Open interactive Fuzzel theme picker"
-echo -e "  ${YELLOW}rice -party${RESET}         Cycle through all colors (RGB mode, Ctrl+C to stop)"
-echo -e "  ${YELLOW}rice -random${RESET}        Pick a random color theme"
-echo -e "  ${YELLOW}rice -<color>${RESET}       Apply a specific theme across Waybar, Kitty, Fuzzel,"
-echo -e "                      Starship & Hyprland borders:"
-echo -e "                      ${CYAN}green, red, blue, cyan, purple, pink, orange,${RESET}"
-echo -e "                      ${CYAN}yellow, mint, black, grey, white, nord, catppuccin${RESET}"
-echo ""
-echo -e "${BOLD}🖼️  Wallpaper Switcher (wallpaper)${RESET}"
-echo -e "  ${YELLOW}wallpaper -menu${RESET}     Pick a wallpaper from ~/Downloads via Fuzzel"
-echo -e "  ${YELLOW}wallpaper -random${RESET}   Set a random wallpaper"
-echo -e "  ${YELLOW}wallpaper -list${RESET}     List all available wallpaper names"
-echo -e "  ${YELLOW}wallpaper -<name>${RESET}   Switch directly to a matching image"
-echo ""
-echo -e "${BOLD}  Session & Power Menu (powermenu)${RESET}"
-echo -e "  ${YELLOW}powermenu${RESET}           Open Fuzzel Lock / Suspend / Exit / Reboot / Shutdown"
-echo ""
-echo -e "${BOLD}❓ Helper (rice-help)${RESET}"
-echo -e "  ${YELLOW}rice-help${RESET}           Show this command guide"
-echo -e "  ${YELLOW}rice-help -menu${RESET}     Search and run any rice command in Fuzzel"
-echo -e "${CYAN}────────────────────────────────────────────────────────────${RESET}"
+🖼️  Wallpaper Switcher (wallpaper)
+  wallpaper -menu     Pick a wallpaper from ~/Downloads via Fuzzel
+  wallpaper -random   Set a random wallpaper
+  wallpaper -list     List all available wallpaper names
+  wallpaper -<name>   Switch directly to a matching image
+
+  Session & Power Menu (powermenu)
+  powermenu           Open Fuzzel Lock / Suspend / Exit / Reboot / Shutdown
+
+❓ Helper (rice-help)
+  rice-help           Show this command guide
+  rice-help -menu     Search and run any rice command in Fuzzel
+────────────────────────────────────────────────────────────
+TXT
