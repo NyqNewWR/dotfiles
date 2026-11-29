@@ -1,21 +1,21 @@
-# 🦎 openSUSE Tumbleweed Hyprland Dotfiles
+# 🦎 Multi-Distro Hyprland Dotfiles
 
-A customizable **Hyprland** setup built on **openSUSE Tumbleweed** using Hyprland's Lua configuration (`hyprland.lua`), complete with instant CLI theme and wallpaper switchers.
+A customizable **Hyprland** rice built on **openSUSE Tumbleweed** using Hyprland's configuration, complete with live CLI tools for themes (`rice`), wallpapers (`wallpaper`), power management (`powermenu`), and interactive help (`rice-help`) supporting **openSUSE**, **Arch/CachyOS**, **Fedora**, and **Debian/Ubuntu**.
 
-## ✨ Features & Tools
-* **Core:** Hyprland (`hyprland.lua`), Waybar, Fuzzel, Kitty, and Starship
-* **`rice` CLI (`~/.local/bin/rice`):** Instant live theme switcher (`rice -menu`, `rice -party`, `rice -random`, or `rice -green`, `-red`, `-blue`, `-cyan`, `-purple`, `-pink`, `-orange`, `-yellow`, `-mint`, `-black`, `-grey`, `-white`, `-nord`, `-catppuccin`)
-* **`wallpaper` CLI (`~/.local/bin/wallpaper`):** Instant wallpaper switcher (`wallpaper -menu`, `wallpaper -random`, `wallpaper -list`, `wallpaper -<name>`)
+## ✨ Included Configs & Custom CLI Tools
+* **Core:** Hyprland, Waybar, Fuzzel, Kitty, and Starship.
+* **`rice` (`~/.local/bin/rice`):** Live theme switcher (interactive menu, RGB party mode, random palettes, and named color schemes like `nord` and `catppuccin`).
+* **`wallpaper` (`~/.local/bin/wallpaper`):** Instant `hyprpaper` wallpaper switcher (interactive menu, random selector, or direct image flags).
+* **`powermenu` (`~/.local/bin/powermenu`):** Fuzzel-based session menu (`Lock`, `Suspend`, `Exit Hyprland`, `Reboot`, `Shutdown`).
+* **`rice-help` (`~/.local/bin/rice-help`):** Terminal cheat sheet and interactive launcher.
 
-## 📦 Dependencies (openSUSE Tumbleweed)
+## 🚀 Installation
 ```bash
+# Automatic (all supported distros)
+git clone https://github.com ~/dotfiles && cd ~/dotfiles && ./install.sh
+
+# Manual (openSUSE Tumbleweed example)
 sudo zypper install hyprland hyprpaper waybar fuzzel kitty starship
-```
-
-## 🚀 Quick Install
-```bash
-git clone https://github.com/NyqNewWR/dotfiles.git ~/dotfiles
 cp -r ~/dotfiles/.config/* ~/.config/
-mkdir -p ~/.local/bin && cp ~/dotfiles/.local/bin/* ~/.local/bin/
-chmod +x ~/.local/bin/rice ~/.local/bin/wallpaper
+cp -r ~/dotfiles/.local/bin/* ~/.local/bin/ && chmod +x ~/.local/bin/*
 ```
