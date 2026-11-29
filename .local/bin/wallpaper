@@ -5,11 +5,29 @@ set -e
 WALL_DIR="/home/nyqq/Downloads"
 QUERY="${1#-}"
 
+# Helper to list image filenames without extensions
+list_wallpapers() {
+  find "$WALL_DIR" -maxdepth 1 -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.webp" \) -exec basename {} \; | sed -E 's/\.[^.]+$//' | sort
+}
+
+# 1. Interactive Fuzzel Menu (wallpaper -menu)
+if [ "$QUERY" = "menu" ]; then
+  CHOICE=$(list_wallpapers | fuzzel --dmenu --prompt="🖼️ Wallpaper: ")
+  [ -z "$CHOICE" ] && exit 0
+  QUERY="$CHOICE"
+fi
+
+# 2. Random Wallpaper (wallpaper -random)
+if [ "$QUERY" = "random" ]; then
+  QUERY=$(list_wallpapers | shuf -n 1)
+  [ -z "$QUERY" ] && { echo "No wallpapers found in $WALL_DIR"; exit 1; }
+fi
+
+# 3. List Wallpapers (wallpaper -list)
 if [ -z "$QUERY" ] || [ "$QUERY" = "list" ]; then
   echo "Available wallpapers in $WALL_DIR:"
-  find "$WALL_DIR" -maxdepth 1 -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.webp" \) | while read -r f; do
-    base=$(basename "$f")
-    echo "  wallpaper -${base%.*}"
+  list_wallpapers | while read -r name; do
+    echo "  wallpaper -$name"
   done
   exit 0
 fi
@@ -19,11 +37,11 @@ MATCH=$(find "$WALL_DIR" -maxdepth 1 -type f \( -iname "*.png" -o -iname "*.jpg"
 
 if [ -z "$MATCH" ]; then
   echo "No image matching '$QUERY' found in $WALL_DIR"
-  echo "Run 'wallpaper -list' to see available names."
+  echo "Run 'wallpaper -list' or 'wallpaper -menu' to see available names."
   exit 1
 fi
 
-# 1. Update /home/nyqq/.config/hypr/hyprpaper.conf (modern block syntax)
+# Update /home/nyqq/.config/hypr/hyprpaper.conf
 mkdir -p /home/nyqq/.config/hypr
 cat << CONF > /home/nyqq/.config/hypr/hyprpaper.conf
 splash = false
@@ -35,7 +53,7 @@ wallpaper {
 }
 CONF
 
-# 2. Apply via hyprctl IPC, or restart hyprpaper if IPC fails
+# Apply via hyprctl IPC, or restart hyprpaper if IPC fails
 if pgrep -x hyprpaper >/dev/null; then
   if ! hyprctl hyprpaper wallpaper ",$MATCH" >/dev/null 2>&1; then
     killall hyprpaper 2>/dev/null || true
