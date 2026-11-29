@@ -1,7 +1,0 @@
-#!/usr/bin/env bash
-if [ "$1" = "-menu" ]; then
-  CMD=$(printf "rice -menu\nrice -party\nrice -random\nwallpaper -menu\nwallpaper -random\npowermenu\n" | fuzzel --dmenu --prompt="Run: ")
-  [ -n "$CMD" ] && exec $CMD
-  exit 0
-fi
-cat ~/.config/rice-help.txt
