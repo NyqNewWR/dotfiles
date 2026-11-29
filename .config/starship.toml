@@ -1,0 +1,82 @@
+format = """
+[](#173f4f)\
+$os\
+$username\
+[](bg:#215538 fg:#173f4f)\
+$directory\
+[](fg:#215538 bg:#35b9ab)\
+$git_branch\
+$git_status\
+[](fg:#35b9ab bg:#73ba25)\
+$c\
+$rust\
+$golang\
+$nodejs\
+$php\
+$java\
+$kotlin\
+$haskell\
+$python\
+[](fg:#73ba25 bg:#1e2923)\
+$time\
+[ ](fg:#1e2923)\
+\n$character"""
+
+[os]
+disabled = false
+style = "bg:#173f4f fg:#73ba25"
+
+[os.symbols]
+openSUSE = " "
+Linux = " "
+
+[username]
+show_always = true
+style_user = "bg:#173f4f fg:#e8f5e9"
+style_root = "bg:#173f4f fg:#ff5555"
+format = '[$user ]($style)'
+
+[directory]
+style = "fg:#e8f5e9 bg:#215538"
+format = "[  $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[git_branch]
+symbol = ""
+style = "bg:#35b9ab"
+format = '[[ $symbol $branch ](fg:#0d1f17 bg:#35b9ab)]($style)'
+
+[git_status]
+style = "bg:#35b9ab"
+format = '[[($all_status$ahead_behind )](fg:#0d1f17 bg:#35b9ab)]($style)'
+
+[nodejs]
+symbol = ""
+style = "bg:#73ba25"
+format = '[[ $symbol ($version) ](fg:#0d1f17 bg:#73ba25)]($style)'
+
+[python]
+symbol = ""
+style = "bg:#73ba25"
+format = '[[ $symbol ($version) ](fg:#0d1f17 bg:#73ba25)]($style)'
+
+[rust]
+symbol = ""
+style = "bg:#73ba25"
+format = '[[ $symbol ($version) ](fg:#0d1f17 bg:#73ba25)]($style)'
+
+[golang]
+symbol = ""
+style = "bg:#73ba25"
+format = '[[ $symbol ($version) ](fg:#0d1f17 bg:#73ba25)]($style)'
+
+[time]
+disabled = false
+time_format = "%R"
+style = "bg:#1e2923"
+format = '[[  $time ](fg:#a5d6a7 bg:#1e2923)]($style)'
+
+[character]
+success_symbol = "[❯](bold #73ba25)"
+error_symbol = "[❯](bold #ff5555)"
